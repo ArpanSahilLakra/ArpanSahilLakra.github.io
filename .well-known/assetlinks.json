@@ -1,14 +1,11 @@
-[
-  {
-    "relation": [
-      "delegate_permission/common.handle_all_urls"
-    ],
-    "target": {
-      "namespace": "android_app",
-      "package_name": "com.mochyy.mochymusic",
-      "sha256_cert_fingerprints": [
-        "YOUR_SHA256_FINGERPRINT"
-      ]
-    }
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.mochyy.mochymusic",
+    "sha256_cert_fingerprints": [
+      "2F:92:EB:A2:CF:EA:D4:FF:5B:12:8F:CA:B4:96:CF:01:A5:0A:28:81:5D:98:4F:48:85:F5:FC:2B:6A:39:92:B6",
+      "69:DA:51:CF:BF:77:D0:A5:EA:27:26:95:7D:EB:8C:60:F4:16:97:A1:50:4D:E5:28:B3:CB:BB:15:E4:96:6F:2C"
+    ]
   }
-]
+}]
