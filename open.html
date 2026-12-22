@@ -3,25 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#070812">
+  <meta name="theme-color" content="#111111">
   <title>ASL Beats</title>
   <style>
     *{box-sizing:border-box}
-    body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px;text-align:center;color:#f6f7ff;background:radial-gradient(circle at 20% 0,rgba(20,184,166,.32),transparent 45%),radial-gradient(circle at 85% 100%,rgba(139,92,246,.36),transparent 48%),#070812}
-    .mark{width:76px;height:76px;border-radius:24px;background:linear-gradient(100deg,#14b8a6,#22d3ee 45%,#8b5cf6);display:grid;place-items:center;margin-bottom:24px;box-shadow:0 18px 48px rgba(34,211,238,.3)}
-    .mark::after{content:"";width:30px;height:30px;border:7px solid #071018;border-radius:50%}
-    h1{margin:0 0 12px;font-size:2.4rem;letter-spacing:-.03em}
-    p{color:#a9adc4;margin:0 0 28px;max-width:420px}
-    a.btn{display:inline-block;padding:15px 28px;background:linear-gradient(100deg,#14b8a6,#22d3ee 45%,#8b5cf6);color:#041014;text-decoration:none;border-radius:999px;font-weight:850;box-shadow:0 12px 36px rgba(34,211,238,.28)}
-    a.btn:focus-visible{outline:3px solid #22d3ee;outline-offset:3px}
-    .note{margin-top:18px;font-size:.88rem}
+    body{font-family:Georgia,"Times New Roman",Times,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px;text-align:center;color:#141310;background:#f4f1e8;
+      background-image:radial-gradient(rgba(20,19,16,.14) 1px,transparent 1.4px);background-size:22px 22px}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+    .card{border:3px double #141310;border-radius:10px;background:rgba(255,255,255,.45);box-shadow:6px 6px 0 rgba(20,19,16,.85);padding:44px 34px;max-width:480px;width:100%}
+    .mark{width:92px;height:92px;border-radius:50%;background:repeating-radial-gradient(circle,#141310 0 3px,#2c2a25 4px 5px);border:2px solid #141310;display:grid;place-items:center;margin:0 auto 24px;animation:spin 9s linear infinite}
+    .mark::after{content:"ASL";width:38px;height:38px;background:#f4f1e8;border:2px solid #141310;border-radius:50%;display:grid;place-items:center;font-weight:700;letter-spacing:.14em;font-size:.62rem}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    h1{margin:0 0 12px;font-size:2.5rem;letter-spacing:.02em;text-transform:uppercase}
+    p{color:#3d3a33;margin:0 0 28px}
+    a.btn{display:inline-block;padding:15px 28px;background:#141310;color:#f4f1e8;text-decoration:none;border:2px solid #141310;border-radius:4px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;box-shadow:4px 4px 0 rgba(20,19,16,.85)}
+    a.btn:focus-visible{outline:3px dashed #141310;outline-offset:3px}
+    .note{margin-top:18px;font-size:.88rem;font-style:italic;color:#6b6659}
+    @media(prefers-reduced-motion:reduce){.mark{animation:none}}
   </style>
 </head>
 <body>
-  <div class="mark" aria-hidden="true"></div>
-  <h1>ASL Beats</h1>
-  <p>If the app did not open automatically, download the latest release below.</p>
-  <a class="btn" href="https://github.com/ArpanSahilLakra/Asl-music-v44568/releases/latest/download/app-release.apk">Download ASL Beats APK</a>
-  <p class="note">Android 8.0+ · Allow “Install unknown apps” when asked</p>
+  <div class="card">
+    <div class="mark" aria-hidden="true"></div>
+    <h1>ASL Beats</h1>
+    <p>If the app did not open automatically, download the latest release below.</p>
+    <a class="btn" href="https://github.com/ArpanSahilLakra/Asl-music-v44568/releases/latest/download/app-release.apk">Download ASL Beats APK</a>
+    <p class="note">Android 8.0+ · Allow “Install unknown apps” when asked</p>
+  </div>
 </body>
 </html>
