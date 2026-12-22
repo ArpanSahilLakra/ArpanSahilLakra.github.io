@@ -1,10 +1,237 @@
-<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ASL Beats</title>
-<body style="font-family:sans-serif;text-align:center;padding:40px;background:#0b0f19;color:#fff">
-<h1>ASL Beats</h1>
-<p>Free music app for Android</p>
-<p><a href="https://github.com/ArpanSahilLakra/Asl-music-v44568/releases/latest/download/app-release.apk"
- style="background:#00e676;color:#000;padding:14px 28px;border-radius:12px;text-decoration:none;font-weight:bold">
- Download ASL Beats</a></p>
-<p style="opacity:.6;font-size:13px">Android 8.0+ · Allow "Install unknown apps" when asked</p>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASL Beats — Free Music App for Android</title>
+<meta name="description" content="ASL Beats is a free Android music app with ad-free playback, autoplay, synced lyrics, sleep timer, offline downloads and a beat visualizer.">
+<meta name="theme-color" content="#070812">
+<meta property="og:title" content="ASL Beats — Music that keeps playing">
+<meta property="og:description" content="Ad-free music, autoplay, synced lyrics, sleep timer and offline downloads. Free for Android.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arpansahillakra.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2314b8a6'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070812'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%2314b8a6'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#070812;--panel:rgba(255,255,255,.055);--line:rgba(255,255,255,.11);
+  --text:#f6f7ff;--muted:#a9adc4;--teal:#14b8a6;--cyan:#22d3ee;--violet:#8b5cf6;--pink:#e879f9;
+  --grad:linear-gradient(100deg,var(--teal),var(--cyan) 45%,var(--violet));
+  --radius:24px;--max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;inset:auto;pointer-events:none;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.5}
+body::before{width:520px;height:520px;background:#0f766e;top:-220px;left:-160px}
+body::after{width:560px;height:560px;background:#5b21b6;bottom:-280px;right:-180px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:8px}
+.wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:#fff;color:#000;padding:10px 14px;z-index:20}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(16px);background:rgba(7,8,18,.72);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.02em;text-decoration:none;font-size:1.08rem}
+.logo-mark{width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center;box-shadow:0 8px 28px rgba(20,184,166,.35)}
+.logo-mark::after{content:"";width:15px;height:15px;border:4px solid #071018;border-radius:50%}
+.nav-links{display:flex;gap:26px;color:var(--muted);font-size:.95rem}
+.nav-links a{text-decoration:none}.nav-links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:15px 26px;font-weight:850;text-decoration:none;background:var(--grad);color:#041014;box-shadow:0 12px 36px rgba(34,211,238,.28);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(139,92,246,.38)}
+.btn.small{padding:10px 18px;font-size:.92rem}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:76px 0 64px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 13px;color:#c9f7ef;font-size:.86rem;font-weight:700}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 14px var(--teal)}
+h1{font-size:clamp(2.7rem,7vw,5.4rem);line-height:.98;letter-spacing:-.045em;margin:22px 0 18px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:clamp(1.05rem,2vw,1.25rem);max-width:620px;margin:0 0 30px}
+.actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.note{color:var(--muted);font-size:.9rem;margin-top:16px}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px;padding:0;list-style:none}
+.pills li{border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:999px;font-size:.88rem;color:#d9dcf2}
+.stage{position:relative;display:grid;place-items:center;min-height:560px}
+.orbit{position:absolute;width:min(92vw,500px);aspect-ratio:1;border:1px solid rgba(255,255,255,.09);border-radius:50%}
+.orbit::before,.orbit::after{content:"";position:absolute;border-radius:50%}
+.orbit::before{inset:12%;border:1px dashed rgba(34,211,238,.22)}
+.orbit::after{width:12px;height:12px;background:var(--pink);top:8%;right:18%;box-shadow:0 0 24px var(--pink)}
+.phone{position:relative;width:min(78vw,318px);aspect-ratio:9/19;border:1px solid rgba(255,255,255,.22);border-radius:42px;padding:14px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04));box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 80px rgba(139,92,246,.22);transform:rotate(2deg)}
+.screen{height:100%;border-radius:32px;background:radial-gradient(circle at 50% 18%,#164e63,#111827 48%,#070812);padding:24px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+.screen small{color:var(--muted);letter-spacing:.16em;text-transform:uppercase;font-size:.66rem}
+.vinyl{width:190px;height:190px;border-radius:50%;margin:28px 0 22px;background:repeating-radial-gradient(circle,#171923 0 3px,#232636 4px 5px);border:1px solid #34384d;display:grid;place-items:center;animation:spin 9s linear infinite;box-shadow:0 22px 50px rgba(0,0,0,.5)}
+.vinyl::before{content:"";width:72px;height:72px;border-radius:50%;background:var(--grad)}
+.vinyl::after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#070812}
+@keyframes spin{to{transform:rotate(360deg)}}
+.song{font-size:1.25rem;font-weight:850;margin:0}.artist{color:var(--muted);margin:3px 0 18px}
+.lyric{color:#ccfbf1;font-weight:750;min-height:1.5em}
+.eq{display:flex;align-items:flex-end;gap:5px;height:42px;margin:18px 0 8px}
+.eq span{width:6px;border-radius:99px;background:var(--grad);animation:eq 1s ease-in-out infinite alternate}
+.eq span:nth-child(1){height:18px}.eq span:nth-child(2){height:38px;animation-delay:.12s}.eq span:nth-child(3){height:26px;animation-delay:.24s}.eq span:nth-child(4){height:42px;animation-delay:.36s}.eq span:nth-child(5){height:22px;animation-delay:.48s}.eq span:nth-child(6){height:34px;animation-delay:.6s}.eq span:nth-child(7){height:16px;animation-delay:.72s}
+@keyframes eq{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+.controls{display:flex;align-items:center;gap:24px;font-size:1.35rem;margin-top:auto}
+.play{width:58px;height:58px;border-radius:50%;background:var(--grad);color:#041014;display:grid;place-items:center;font-size:1.25rem}
+.chip{position:absolute;border:1px solid var(--line);background:rgba(13,15,31,.88);backdrop-filter:blur(12px);border-radius:16px;padding:11px 14px;font-size:.88rem;font-weight:750;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.chip b{display:block;color:var(--cyan);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
+.chip.one{left:0;top:19%}.chip.two{right:0;bottom:20%}
+section{padding:58px 0}
+.section-head{max-width:720px;margin-bottom:30px}
+.kicker{color:var(--cyan);font-weight:850;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+h2{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.05;letter-spacing:-.035em;margin:10px 0 12px}
+.section-head p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.028));border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.45)}
+.icon{width:46px;height:46px;border-radius:15px;background:rgba(20,184,166,.14);display:grid;place-items:center;font-size:1.35rem;margin-bottom:16px}
+.card h3{margin:0 0 7px;font-size:1.08rem}.card p{color:var(--muted);margin:0;font-size:.95rem}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{position:relative;padding:28px;border-radius:var(--radius);background:var(--panel);border:1px solid var(--line)}
+.step b.num{font-size:2.6rem;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{margin:14px 0 7px}.step p{color:var(--muted);margin:0}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start}
+details{border-bottom:1px solid var(--line);padding:18px 2px}
+summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--cyan);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin:10px 0 2px}
+.cta{position:relative;overflow:hidden;text-align:center;border:1px solid rgba(34,211,238,.3);border-radius:34px;padding:56px 24px;background:radial-gradient(circle at 50% 0,rgba(20,184,166,.28),transparent 55%),linear-gradient(140deg,rgba(139,92,246,.22),rgba(255,255,255,.035))}
+.cta h2{margin-top:0}.cta p{color:var(--muted);max-width:560px;margin:0 auto 26px}
+footer{border-top:1px solid var(--line);padding:30px 0 96px;color:var(--muted);font-size:.92rem}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot a{color:#d9dcf2}
+.sticky{display:none}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:48px;gap:28px}.stage{min-height:540px}
+  .grid{grid-template-columns:repeat(2,1fr)}.how,.faq{grid-template-columns:1fr}
+  .nav-links{display:none}.chip.one{left:2%}.chip.two{right:2%}
+}
+@media(max-width:560px){
+  .wrap{width:calc(100% - 32px)}.grid{grid-template-columns:1fr}.stage{min-height:510px}
+  .actions .btn{width:100%}.chip{font-size:.8rem;padding:9px 11px}
+  .sticky{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:15}
+  .sticky .btn{width:100%;padding:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="./" aria-label="ASL Beats home"><span class="logo-mark" aria-hidden="true"></span>ASL Beats</a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#features">Features</a><a href="#install">Install</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn small" href="https://github.com/ArpanSahilLakra/Asl-music-v44568/releases/latest/download/app-release.apk">Download</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow"><i aria-hidden="true"></i> Free music app for Android</span>
+      <h1>Gaana khatam?<br><span class="grad">Agla khud chalega.</span></h1>
+      <p class="lead">ASL Beats keeps your music flowing — ad-free playback, autoplay, synced lyrics, offline downloads and a visualizer that moves with the beat.</p>
+      <div class="actions">
+        <a class="btn" href="https://github.com/ArpanSahilLakra/Asl-music-v44568/releases/latest/download/app-release.apk">⬇ Download ASL Beats</a>
+        <a class="btn ghost" href="#features">See features</a>
+      </div>
+      <p class="note">Android 8.0+ · Latest release APK · Allow “Install unknown apps” when asked</p>
+      <ul class="pills" aria-label="Highlights">
+        <li>Ad-free</li><li>Autoplay</li><li>Synced lyrics</li><li>Sleep timer</li><li>Offline downloads</li>
+      </ul>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="orbit"></div>
+      <div class="phone">
+        <div class="screen">
+          <small>Now playing</small>
+          <div class="vinyl"></div>
+          <p class="song">Your next favourite</p>
+          <p class="artist">ASL Beats</p>
+          <div class="lyric">Lyrics, line by line ♪</div>
+          <div class="eq"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="controls"><span>⏮</span><span class="play">▶</span><span>⏭</span></div>
+        </div>
+      </div>
+      <div class="chip one"><b>Autoplay</b>Next song, ready</div>
+      <div class="chip two"><b>Sleep timer</b>Music stops itself</div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Why ASL Beats</span>
+        <h2>Simple on the surface.<br>Serious about sound.</h2>
+        <p>Everything you need for daily listening, without clutter getting between you and the song.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="icon" aria-hidden="true">🚫</div><h3>Ad-free listening</h3><p>Music stays music — no ad breaks interrupting your flow.</p></article>
+        <article class="card"><div class="icon" aria-hidden="true">∞</div><h3>Autoplay queue</h3><p>When one song ends, the next one is already on its way.</p></article>
+        <article class="card"><div class="icon" aria-hidden="true">♪</div><h3>Synced lyrics</h3><p>Follow the words as they are sung, line by line.</p></article>
+        <article class="card"><div class="icon" aria-hidden="true">🌙</div><h3>Sleep timer</h3><p>Fall asleep to music and let the app stop on its own.</p></article>
+        <article class="card"><div class="icon" aria-hidden="true">⬇</div><h3>Offline downloads</h3><p>Save songs for the road, the train, or a weak network.</p></article>
+        <article class="card"><div class="icon" aria-hidden="true">◉</div><h3>Beat visualizer</h3><p>Light styles that pulse along with the rhythm.</p></article>
+        <article class="card"><div class="icon" aria-hidden="true">🎚</div><h3>EQ &amp; bass</h3><p>Tune the sound your way with the built-in Audio Lab.</p></article>
+        <article class="card"><div class="icon" aria-hidden="true">📁</div><h3>Your MP3 files</h3><p>Play music already on your phone, in the same app.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Get started</span>
+        <h2>Listening in under a minute</h2>
+      </div>
+      <div class="how">
+        <div class="step"><b class="num">1</b><h3>Download the APK</h3><p>Tap the download button — you always get the latest release.</p></div>
+        <div class="step"><b class="num">2</b><h3>Allow the install</h3><p>Android may ask to allow “Install unknown apps” for your browser. Allow it once.</p></div>
+        <div class="step"><b class="num">3</b><h3>Press play</h3><p>Open ASL Beats, pick a song, and let autoplay handle the rest.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq">
+      <div class="section-head">
+        <span class="kicker">Questions</span>
+        <h2>Before you download</h2>
+        <p>Straight answers, no fine print.</p>
+      </div>
+      <div>
+        <details><summary>Is ASL Beats free?</summary><p>Yes. ASL Beats is a free Android music app, and listening is ad-free.</p></details>
+        <details><summary>Which phones does it support?</summary><p>Android 8.0 and above.</p></details>
+        <details><summary>Why does Android ask about “unknown apps”?</summary><p>The APK is downloaded directly from this website instead of an app store, so Android asks once for permission to install it.</p></details>
+        <details><summary>Can I listen without internet?</summary><p>Yes — download songs in the app for offline listening, and your phone’s own MP3 files play too.</p></details>
+        <details><summary>How do I get updates?</summary><p>The download button always points to the latest release, and the app can also prompt you when a new version is available.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <h2>Your next song is<br><span class="grad">already waiting.</span></h2>
+        <p>Download ASL Beats free for Android and press play.</p>
+        <a class="btn" href="https://github.com/ArpanSahilLakra/Asl-music-v44568/releases/latest/download/app-release.apk">⬇ Download ASL Beats</a>
+        <p class="note">Android 8.0+ · Latest release APK</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>ASL Beats — made by Arpan Sahil Lakra</span>
+    <span><a href="https://www.instagram.com/asl_beats/">Instagram @asl_beats</a> · <a href="./open.html">Open / download</a></span>
+  </div>
+</footer>
+
+<div class="sticky">
+  <a class="btn" href="https://github.com/ArpanSahilLakra/Asl-music-v44568/releases/latest/download/app-release.apk">⬇ Download ASL Beats — Free</a>
+</div>
 </body>
+</html>
